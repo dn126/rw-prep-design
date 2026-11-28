@@ -1,0 +1,12 @@
+{
+  "name": "rw-prep-design",
+  "description": "Плагины для дизайна R&W Prep в Figma",
+  "owner": { "name": "dn126" },
+  "plugins": [
+    {
+      "name": "rw-prep",
+      "source": "./plugins/rw-prep",
+      "description": "Дизайн-система R&W Prep: правила сборки ретро-макетов в Figma, каталог компонентов, токены"
+    }
+  ]
+}
