@@ -52,8 +52,9 @@ node.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: {
 
 | Переменная | Variable id | Значение |
 |---|---|---|
-| space/1, 2, 3, 4, 5, 6, 8 | `VariableID:3:33` … `3:39` | шкала Tailwind: N × 4 px (4, 8, 12, 16, 20, 24, 32) — сверить в Figma |
-| radius/sm, md, lg, full | `VariableID:3:40` … `3:43` | в ретро-стиле контролы и карточки с радиусом 0 |
+| space/1, 2, 3, 4, 5, 6, 8 | `VariableID:3:33` … `3:39` | 4, 8, 12, 16, 20, 24, 32 (N × 4 px, как в Tailwind) |
+| radius/sm, md, lg | `VariableID:3:40` … `3:42` | 0 — в ретро-стиле контролы и карточки прямоугольные |
+| radius/full | `VariableID:3:43` | 999 — только для круглых элементов (ручка Switch) |
 | size/target | `VariableID:3:44` | минимальная цель нажатия, 48 |
 
 Частые значения на экранах: padding контента 20/16, gap секций 20, padding карточки 16, высота

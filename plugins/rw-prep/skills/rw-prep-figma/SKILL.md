@@ -1,6 +1,6 @@
 ---
 name: rw-prep-figma
-description: "v1.0.0 — Сборка макетов в Figma на ретро дизайн-системе R&W Prep (IELTS Reading & Writing PWA, стиль сайтов начала 2000-х): каталог компонентов, цветовые токены, текстовые стили, сетка 390 / 1024, правила доступности WCAG 2.1 AA. Use when building or editing any R&W Prep screen, form, dialog, list, empty state, quiz or reading-test layout in Figma; when choosing a component, colour, text style or icon for R&W Prep; when reviewing an R&W Prep mockup for consistency or accessibility; when syncing Figma with the rw-prep code (src/components/ui, tokens.css). Макет, экран, компонент, UI Kit, дизайн-система R&W Prep."
+description: "v1.0.1 — Сборка макетов в Figma на ретро дизайн-системе R&W Prep (IELTS Reading & Writing PWA, стиль сайтов начала 2000-х): каталог компонентов, цветовые токены, текстовые стили, сетка 390 / 1024, правила доступности WCAG 2.1 AA. Use when building or editing any R&W Prep screen, form, dialog, list, empty state, quiz or reading-test layout in Figma; when choosing a component, colour, text style or icon for R&W Prep; when reviewing an R&W Prep mockup for consistency or accessibility; when syncing Figma with the rw-prep code (src/components/ui, tokens.css). Макет, экран, компонент, UI Kit, дизайн-система R&W Prep."
 ---
 
 # Дизайн-система R&W Prep — как собирать макеты
@@ -107,6 +107,16 @@ Speaking или Listening. Кнопка «Тыңдау» — это озвучк
 3. В скрипте `use_figma`: брать мастер по node id (`figma.getNodeByIdAsync`), создавать инстанс, задавать свойства через `setProperties` (ключи свойств ищи по префиксу имени: `Title#7:6`).
 4. Цвета — `setBoundVariableForPaint` с переменной из tokens.md, текст — `setTextStyleIdAsync` со стилем из tokens.md.
 5. Снимок экрана и сверка: рамки чёрные, радиус 0, ни одного сырого HEX, строки на казахском, цели ≥ 48 px.
+6. Аудит скриптом (образец в references/screens.md): вне инстансов 0 заливок без переменной и 0 текстов без стиля.
+
+## Рецепты, проверенные на тестовых экранах
+
+- **Значения вариантов — строки.** `Selected=true`, `On=false`, `Pressed=true` — в `setProperties` и при выборе варианта передавай `'true'`/`'false'`, а не boolean. Точные имена вариантов — в keys.md.
+- **Подсказка и ошибка поля.** У TextField текст под полем — свойство `Message`. Не оставляй дефолтное «Біз хат жібермейміз»: задай подсказку по смыслу или ошибку из `errors.*` вместе с `State=Error`.
+- **Модальное окно.** Прямоугольник-затемнение `backdrop 50%` (чёрный, opacity 0.5) с `layoutPositioning = 'ABSOLUTE'`, `x = 0`, `y = 0`, высота = высоте экрана; Dialog тоже ABSOLUTE и по центру. Кнопки внутри Dialog — вложенные Button: первая «Болдырмау» `Variant=Secondary`, вторая — подтверждение (`Danger` для удаления и досрочного завершения). Крестик — IconButton с `icon/x`.
+- **Мобильный экран растёт по контенту.** Фрейм 390 с `minHeight = 844` и высотой AUTO, не обрезать на 844. После сборки увеличь секцию, чтобы экран не выходил за её край.
+- **Правка мастер-компонента.** `resize()` сбрасывает размеры в FIXED: сначала `resize`, потом `primaryAxisSizingMode = 'AUTO'` (или `layoutSizingHorizontal = 'FILL'` у ребёнка). Иначе компонент застревает на старой высоте и содержимое вылезает. После правки проверь `width × height` мастера.
+- **Иконка в свойстве-swap** — id компонента иконки (`'4:76'`), не инстанс.
 
 ## Ограничения файла
 

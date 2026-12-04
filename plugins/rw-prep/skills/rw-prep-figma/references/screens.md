@@ -40,6 +40,35 @@ FRAME "Dn Название · desktop 1024"   VERTICAL, padding-top 8, gap 12
 
 Секции 6–8 создаёт локальный плагин `tools/figma-finish/` проекта rw-prep; их node id появятся после запуска.
 
+## Проверочные экраны скилла (секция `32:17689`)
+
+Собраны агентом строго по SKILL.md, проверены аудитом и снимком (2026-12-05). Хорошие образцы для копирования.
+
+| Экран | Node id | Что проверяет |
+|---|---|---|
+| T1 Form · Sign in | `32:17690` | TextField + Message, PasswordField, Primary-кнопка с иконкой, ссылка |
+| T2 List · Favourites | `32:18302` | SectionTitle, список ListItem с избранным |
+| T3 Modal · Delete essay | `32:18982` | затемнение + Dialog, Secondary / Danger |
+| T4 Empty · History | `32:19611` | EmptyState с иконкой и действием |
+| T5 Settings · Profile | `32:20214` | Segmented, Switch, Slider, Checkbox, Select |
+
+## Аудит экрана
+
+```js
+let raw = 0, noStyle = 0;
+for (const n of frame.findAll(() => true)) {
+  let inInst = false;
+  for (let p = n.parent; p && p !== frame; p = p.parent) if (p.type === 'INSTANCE') { inInst = true; break; }
+  if (inInst || n.type === 'INSTANCE') continue;
+  for (const key of ['fills', 'strokes']) if (Array.isArray(n[key])) for (const p of n[key])
+    if (p.type === 'SOLID' && !(p.boundVariables && p.boundVariables.color) && n.name !== 'backdrop 50%') raw++;
+  if (n.type === 'TEXT' && !n.textStyleId) noStyle++;
+}
+return { raw, noStyle };
+```
+
+Норма: `raw = 0`, `noStyle = 0`. Единственное разрешённое исключение — `backdrop 50%` модального окна.
+
 ## Маршруты приложения → экраны
 
 | Маршрут | Экран |
